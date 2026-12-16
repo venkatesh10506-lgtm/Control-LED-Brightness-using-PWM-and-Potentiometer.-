@@ -1,8 +1,7 @@
-# CONTROL LED BRIGHTNESS USING PWM AND POTENTIOMETER
-
-## EXP 1(B) CONTROL LED BRIGHTNESS USING PWM AND POTENTIOMETER
+# EXP 4 : CONTROL LED BRIGHTNESS USING PWM AND POTENTIOMETER
 
 ### Aim
+
 To control the brightness of an LED using a Potentiometer and PWM (Pulse Width Modulation) with an Arduino UNO Board.
 
 # Hardware / Software Tools Required
@@ -19,7 +18,8 @@ To control the brightness of an LED using a Potentiometer and PWM (Pulse Width M
 # Circuit Diagram
 
 ---
-To upload
+<img width="422" height="747" alt="image" src="https://github.com/user-attachments/assets/0d310fab-1c4c-48d5-86f4-04b3a2cdb82c" />
+
 ---
 
 # Procedure
@@ -69,11 +69,52 @@ To upload
 
 # Program
 
----
-To upload
----
+```C
+// Control LED Brightness using PWM and Potentiometer
 
-# Observation
+const int potPin = A0;     // Potentiometer connected to A0
+const int ledPin = 11;      // PWM pin connected to LED
+
+int potValue = 0;
+int brightness = 0;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+
+  // Read potentiometer value (0 to 1023)
+  potValue = analogRead(potPin);
+
+  // Convert to PWM range (0 to 255)
+  brightness = map(potValue, 0, 1023, 0, 255);
+
+  // Set LED brightness
+  analogWrite(ledPin, brightness);
+
+  // Display values on Serial Monitor
+  Serial.print("Potentiometer: ");
+  Serial.print(potValue);
+  Serial.print("  Brightness: ");
+  Serial.println(brightness);
+
+  delay(10);
+}
+```
+
+# Output
+
+## Potentiometer at lowest point 0: Led OFF:
+<img width="1280" height="717" alt="5544cf6b-cb42-4da7-b018-a36f5c5c66fa" src="https://github.com/user-attachments/assets/f14050b2-cd13-4659-a818-8bead7437872" />
+
+## Potentiometer at medium point 511: Led at Medium Brightness:
+<img width="1280" height="717" alt="b500ed80-f236-4f41-be2e-b3cd6c4ee70a" src="https://github.com/user-attachments/assets/7d649145-d326-4be1-8582-c2221c827c1b" />
+
+## Potentiometer at high point 1023: Led at Max Brightness:
+<img width="1280" height="717" alt="03cb55ca-69f0-4f48-891b-bba81c2da83c" src="https://github.com/user-attachments/assets/63ba6bf3-1d14-4c58-a92f-3b1e15d97de1" />
+
 
 
 # Result
